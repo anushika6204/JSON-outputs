@@ -1,4 +1,4 @@
-"""Small deterministic client for testing the OpenAI SDK call boundary."""
+"""Deterministic chat-completions client for offline demos and tests."""
 
 from types import SimpleNamespace
 from typing import Any
@@ -15,9 +15,7 @@ class FakeChatCompletions:
         if isinstance(result, BaseException):
             raise result
         message = SimpleNamespace(content=result)
-        return SimpleNamespace(
-            choices=[SimpleNamespace(message=message)]
-        )
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)])
 
 
 class FakeClient:

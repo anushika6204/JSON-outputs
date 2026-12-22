@@ -85,6 +85,10 @@ class StructuredTicketExtractor:
                 f"max_transient_retries must be between 0 and "
                 f"{MAX_TRANSIENT_RETRIES}"
             )
+        if timeout_seconds <= 0:
+            raise ValueError("timeout_seconds must be positive")
+        if max_input_tokens < 1:
+            raise ValueError("max_input_tokens must be positive")
         self.client = client
         self.trace = trace or TraceWriter()
         self.model = model
@@ -121,6 +125,7 @@ class StructuredTicketExtractor:
                     "step_limit_reached",
                     limit=self.max_api_hops,
                     api_hops=self._api_hops,
+                    message=f"API hop limit reached ({self.max_api_hops})",
                 )
                 raise StepLimitExceeded(
                     f"API hop limit reached ({self.max_api_hops})"
@@ -146,8 +151,7 @@ class StructuredTicketExtractor:
                     timeout=self.timeout_seconds,
                 )
             except TRANSIENT_ERRORS as error:
-                timed_out = isinstance(error, (APITimeoutError, TimeoutError))
-                if timed_out:
+                if isinstance(error, (APITimeoutError, TimeoutError)):
                     self.trace.emit(
                         "timeout_fired",
                         provider=self.client_label,
@@ -240,6 +244,24 @@ class StructuredTicketExtractor:
             except ValidationError as error:
                 last_error = error
                 feedback = self._validation_feedback(error)
+                type_errors = [
+                    item
+                    for item in feedback
+                    if item["error_type"].endswith("_type")
+                ]
+                if type_errors:
+                    self.trace.emit(
+                        "type_coercion_rejected",
+                        attempt=attempt,
+                        fields=[
+                            {
+                                "field": item["field"],
+                                "input_type": item["input_type"],
+                                "error_type": item["error_type"],
+                            }
+                            for item in type_errors
+                        ],
+                    )
                 self.trace.emit(
                     "validation_failed",
                     attempt=attempt,
@@ -275,6 +297,7 @@ class StructuredTicketExtractor:
             limit=attempts,
             api_hops=self._api_hops,
             limit_type="repair_attempts",
+            message=f"Repair attempt limit reached ({attempts})",
         )
         self.trace.emit(
             "quarantined_failure",
@@ -285,6 +308,7 @@ class StructuredTicketExtractor:
                 if last_error is not None
                 else []
             ),
+            limit_message=f"Repair attempt limit reached ({attempts})",
             returned_to_caller=False,
         )
         raise RepairFailed(

@@ -1,4 +1,4 @@
-"""The Pydantic model is the sole source of truth for ticket data."""
+"""Canonical Pydantic schema for ticket outputs."""
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -12,5 +12,5 @@ class Ticket(BaseModel):
 
 
 def ticket_json_schema() -> dict[str, object]:
-    """Return the JSON Schema generated from the canonical Pydantic model."""
+    """Derive JSON Schema from the canonical Pydantic model."""
     return Ticket.model_json_schema()

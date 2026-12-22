@@ -1,1 +1,1 @@
-"""Command-line demonstrations for the five assessment tasks."""
+"""Command-line demonstrations for the assessment tasks."""
