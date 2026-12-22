@@ -1,0 +1,8 @@
+{"api_hop_limit": 6, "attempt_limit": 3, "estimated_tokens": 8, "event": "extraction_started", "input_characters": 31, "timestamp": "2026-12-22T06:55:59.950005+00:00", "token_budget": 4096}
+{"api_hop": 1, "event": "model_call_started", "model": "gpt-4o-mini", "provider": "offline_fixture", "response_format": "json_schema", "schema_name": "Ticket", "timeout_seconds": 12.0, "timestamp": "2026-12-22T06:55:59.951721+00:00"}
+{"api_hop": 1, "event": "model_call_completed", "model": "gpt-4o-mini", "provider": "offline_fixture", "response_characters": 59, "response_has_content": true, "timestamp": "2026-12-22T06:55:59.956537+00:00"}
+{"attempt": 1, "event": "type_coercion_rejected", "fields": [{"error_type": "int_type", "field": "severity", "input_type": "str"}], "timestamp": "2026-12-22T06:55:59.957677+00:00"}
+{"attempt": 1, "error_count": 1, "errors": [{"error_type": "int_type", "field": "severity", "input_type": "str", "message": "Input should be a valid integer"}], "event": "validation_failed", "timestamp": "2026-12-22T06:55:59.958212+00:00"}
+{"api_hop": 2, "event": "model_call_started", "model": "gpt-4o-mini", "provider": "offline_fixture", "response_format": "json_schema", "schema_name": "Ticket", "timeout_seconds": 12.0, "timestamp": "2026-12-22T06:55:59.958772+00:00"}
+{"api_hop": 2, "event": "model_call_completed", "model": "gpt-4o-mini", "provider": "offline_fixture", "response_characters": 57, "response_has_content": true, "timestamp": "2026-12-22T06:55:59.959651+00:00"}
+{"attempt": 2, "event": "validation_succeeded", "schema_name": "Ticket", "timestamp": "2026-12-22T06:55:59.960172+00:00"}
