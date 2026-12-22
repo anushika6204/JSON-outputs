@@ -1,4 +1,4 @@
-# Create and Validate JSON Outputs
+#  Validate JSON Outputs
 
 This project completes the five structured-output assessment tasks using one
 canonical Pydantic model. It has offline demonstrations for repeatable grading
